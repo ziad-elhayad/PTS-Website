@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --pts-bg: #333337;
+  --pts-gold: #a88f64;
+  --pts-gold-2: #cfba90;
+  --pts-black: #0a0a0b;
+  --pts-parchment: #f4f0e8;
+  --pts-muted: rgba(244, 240, 232, 0.62);
+  --pts-line: rgba(207, 186, 144, 0.22);
+}
+
+@theme inline {
+  --color-pts-bg: var(--pts-bg);
+  --color-pts-gold: var(--pts-gold);
+  --color-pts-gold-2: var(--pts-gold-2);
+  --color-pts-black: var(--pts-black);
+  --color-pts-parchment: var(--pts-parchment);
+  --color-pts-muted: var(--pts-muted);
+  --color-pts-line: var(--pts-line);
+  --font-heading: var(--font-cinzel), ui-serif, Georgia, serif;
+  --font-body: "Glacial Indifference", ui-sans-serif, system-ui, sans-serif;
+  --shadow-lux: 0 28px 90px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  background: var(--pts-black);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(168, 143, 100, 0.12), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(207, 186, 144, 0.08), transparent 50%), var(--pts-bg);
+  color: var(--pts-parchment);
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(168, 143, 100, 0.35);
+  color: var(--pts-parchment);
+}
+
+.grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.lux-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.input-lux {
+  width: 100%;
+  border: 1px solid rgba(207, 186, 144, 0.22);
+  background: rgba(10, 10, 11, 0.35);
+  color: var(--pts-parchment);
+  padding: 0.95rem 1rem;
+  outline: none;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.input-lux:focus {
+  border-color: rgba(168, 143, 100, 0.65);
+  box-shadow: 0 0 0 1px rgba(168, 143, 100, 0.25);
+  background: rgba(10, 10, 11, 0.55);
+}
+
+.input-lux::placeholder {
+  color: rgba(244, 240, 232, 0.35);
+}
